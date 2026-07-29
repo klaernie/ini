@@ -31,6 +31,14 @@ func TestBOM(t *testing.T) {
 			assert.Equal(t, "example@email.com", f.Section("author").Key("E-MAIL").String())
 		})
 
+		t.Run("UTF-8-double-BOM", func(t *testing.T) {
+			f, err := Load("testdata/UTF-8-double-BOM.ini")
+			require.NoError(t, err)
+			require.NotNil(t, f)
+
+			assert.Equal(t, "example@email.com", f.Section("author").Key("E-MAIL").String())
+		})
+
 		t.Run("UTF-16-LE-BOM", func(t *testing.T) {
 			f, err := Load("testdata/UTF-16-LE-BOM.ini")
 			require.NoError(t, err)
